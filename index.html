@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>청담운 환자 교육 영상</title>
+<meta name="claude:search" content="치과 교정 환자를 위한 교육 영상 모음 페이지입니다. 번호가 매겨진 영상 목록에서 항목을 누르면 칫솔질 등 관리법 영상이 바로 재생되고, 준비 중인 영상은 예정으로 표시됩니다. 따뜻한 베이지 카드에 단정한 글씨로 된 모바일용 페이지이며, 아래에 병원 전화, 홈페이지, 이메일과 작은 로고가 있습니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#e9e5de,#1b1a18);
+--card:light-dark(#f2eee7,#262421);
+--ink:light-dark(#36332e,#ece7df);
+--mute:light-dark(#8f887d,#a39c90);
+--line:light-dark(#d8d2c7,#3b3833);
+--ok:light-dark(#6a7a5f,#8fa283)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+main{max-width:560px;margin:0 auto;padding:20px 14px 40px}
+.card{background:var(--card);border-radius:28px;padding:36px 26px 30px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 40px rgba(60,50,30,.08)}
+header{display:flex;align-items:center;gap:12px}
+.end{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.logo{width:52px;height:auto;flex:none;opacity:.9}
+.brand{letter-spacing:.32em;font-size:15px;color:var(--mute);font-weight:400}
+h1{font-size:clamp(28px,7.4vw,36px);line-height:1.1;font-weight:700;margin:22px 0 6px;letter-spacing:-.01em}
+.sub{color:var(--mute);font-size:15px;margin:0}
+hr{border:0;border-top:1.5px solid var(--line);margin:26px 0 10px}
+ol{list-style:none;margin:0;padding:0}
+li{border-bottom:1px solid transparent}
+button.row{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:14px;width:100%;min-height:56px;padding:10px 2px;cursor:pointer;border-radius:12px}
+button.row:focus-visible{outline:2px solid var(--ok);outline-offset:2px}
+button.row[disabled]{cursor:default}
+.no{color:var(--mute);font-size:19px;font-variant-numeric:tabular-nums;flex:none;width:2.6em}
+.t{flex:1;font-size:18px;font-weight:500;line-height:1.35}
+button[disabled] .t{color:var(--ink);opacity:.85}
+.s{flex:none;color:var(--mute);font-size:17px}
+.chk{width:28px;height:28px;border-radius:50%;background:var(--ok);display:grid;place-items:center;transition:transform .2s}
+.chk svg{width:14px;height:14px}
+.play{display:none;padding:4px 0 16px}
+li.open .play{display:block}
+li.open .chk{transform:scale(1.08)}
+video{width:100%;border-radius:16px;background:#000;display:block;aspect-ratio:16/9}
+.cap{font-size:14px;color:var(--mute);margin:8px 2px 0}
+.foot{color:var(--mute);font-size:15px;margin:0}
+.contact{margin-top:18px;padding:22px 26px;border-radius:22px;background:var(--card);display:grid;gap:10px;font-size:15px}
+.contact h2{font-size:16px;margin:0 0 2px;font-weight:600}
+.contact p{margin:0;display:flex;gap:12px}
+.contact span:first-child{color:var(--mute);width:4.5em;flex:none}
+.contact a{color:inherit;text-underline-offset:3px;overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <header>
+      <div class="brand">CHEONGDAMWOON</div>
+    </header>
+    <h1>Patient Education Library</h1>
+    <p class="sub">교정 치료 중 꼭 필요한 관리법을 영상으로 확인하세요.</p>
+    <hr>
+    <ol id="list"></ol>
+    <hr>
+    <div class="end">
+      <p class="foot">Clinical Accuracy · Clarity · Minimalism</p>
+      <img class="logo" src="images/logo.png" alt="청담운치과의원 로고">
+    </div>
+  </section>
+
+  <section class="contact" aria-label="병원 연락처">
+    <h2>청담운치과의원</h2>
+    <p><span>전화</span><a href="tel:025112816">02-511-2816</a></p>
+    <p><span>홈페이지</span><a href="https://woondental.com">woondental.com</a></p>
+    <p><span>이메일</span><a href="mailto:chungdamwoon.dental@gmail.com">chungdamwoon.dental@gmail.com</a></p>
+  </section>
+</main>
+
+<script>
+{
+  // 새 영상이 나오면 src(파일 경로)만 채우면 재생 가능으로 바뀝니다.
+  const videos = [
+    {no:'001', title:'교정 중 3단계 칫솔질 (TBI)', src:'videos/001-tbi.mp4', poster:'images/001-poster.jpg'},
+    {no:'002', title:'교정 중 치간칫솔 사용법'},
+    {no:'003', title:'교정용 치실 사용법'},
+    {no:'004', title:'교정용 왁스 사용법'},
+    {no:'005', title:'투명교정장치 착용 및 관리'},
+    {no:'006', title:'유지장치 관리법'}
+  ];
+  const check = '<span class="chk" aria-label="시청 가능"><svg viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.3l2.6 2.6L11 4.5"/></svg></span>';
+  const list = document.getElementById('list');
+  list.innerHTML = videos.map(v => `
+    <li id="v${v.no}">
+      <button class="row" ${v.src ? `aria-expanded="false" aria-controls="p${v.no}"` : 'disabled'}>
+        <span class="no">${v.no}</span>
+        <span class="t">${v.title}</span>
+        ${v.src ? check : '<span class="s">예정</span>'}
+      </button>
+      ${v.src ? `<div class="play" id="p${v.no}">
+        <video controls playsinline preload="none" poster="${v.poster || ''}" src="${v.src}"></video>
+      </div>` : ''}
+    </li>`).join('');
+
+  list.addEventListener('click', e => {
+    const btn = e.target.closest('button.row');
+    if (!btn || btn.disabled) return;
+    const li = btn.closest('li');
+    const open = !li.classList.contains('open');
+    for (const o of list.querySelectorAll('li.open')) {
+      if (o === li) continue;
+      o.classList.remove('open');
+      o.querySelector('button').setAttribute('aria-expanded', 'false');
+      o.querySelector('video')?.pause();
+    }
+    li.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    const vid = li.querySelector('video');
+    if (open) { vid.play().catch(() => {}); } else { vid.pause(); }
+  });
+}
+</script>
+</body>
+</html>
